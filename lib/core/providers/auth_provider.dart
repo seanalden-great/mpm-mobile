@@ -43,6 +43,7 @@ class AuthProvider extends ChangeNotifier {
 
       final prefs = await SharedPreferences.getInstance();
       if (_token != null) await prefs.setString('token', _token!);
+      await prefs.setInt('mpm_last_active_ms', DateTime.now().millisecondsSinceEpoch);
       if (_user != null) await prefs.setString('user', jsonEncode(_user));
 
       notifyListeners();
@@ -56,6 +57,7 @@ class AuthProvider extends ChangeNotifier {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
+    await prefs.remove('mpm_last_active_ms');
     await prefs.remove('user');
     _token = null;
     _user = null;
